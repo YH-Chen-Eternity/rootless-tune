@@ -1,0 +1,34 @@
+﻿2026-12-26 14:35:48 === RootlessTune adb auto-download verification start ===
+2026-12-26 14:35:48 PASS adb cache is empty before test
+2026-12-26 14:35:48 PASS no adb next to app exe
+2026-12-26 14:35:49 PASS adb not on sanitized PATH
+2026-12-26 14:35:49 started RootlessTune pid=7312
+2026-12-26 14:35:49 PASS main window appears
+2026-12-26 14:35:49 PASS missing-adb prompt dialog appears
+2026-12-26 14:35:49 screenshot 08_adb_prompt.png
+2026-12-26 14:35:50 click dialog button '&Yes'
+2026-12-26 14:35:50 clicked Yes on adb download prompt
+2026-12-26 14:35:51 download extraction finished=True
+2026-12-26 14:35:51 PASS adb.exe downloaded to cache dir
+2026-12-26 14:35:51 downloaded files: adb.exe, AdbWinApi.dll, AdbWinUsbApi.dll, etc1tool.exe, fastboot.exe, hprof-conv.exe, make_f2fs.exe, make_f2fs_casefold.exe, mke2fs.conf, mke2fs.exe, NOTICE.txt, source.properties, sqlite3.exe
+2026-12-26 14:35:51 PASS AdbWinApi.dll extracted
+2026-12-26 14:35:51 PASS AdbWinUsbApi.dll extracted
+2026-12-26 14:35:51 PASS downloaded adb.exe is plausible size
+2026-12-26 14:35:51 adb.exe size=8659608
+2026-12-26 14:35:54 AFTER-DOWNLOAD EDITS:
+未检测到可用设备
+检测设备失败：未检测到手机。请用数据线连接手机，打开「开发者选项 → USB 调试」，连接后点击手机上的「允许」
+2026-12-26 14:35:54 PASS app log shows device detection after adb ready
+2026-12-26 14:35:54 PASS post-download status shows no device
+2026-12-26 14:35:54 screenshot 09_adb_downloaded.png
+2026-12-26 14:35:54 ADB VERSION:
+Android Debug Bridge version 1.0.41
+Version 37.0.3-16887417
+Installed as C:\Users\runneradmin\AppData\Local\RootlessTune\platform-tools\adb.exe
+Running on Windows 10.0.26100
+
+2026-12-26 14:35:54 PASS downloaded adb runs and prints version
+2026-12-26 14:35:54 app process stopped
+RESULT: PASS
+FAILURES: 0
+TIME: 2026-12-26 14:35:54
