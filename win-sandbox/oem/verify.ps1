@@ -301,7 +301,9 @@ try {
 
   $sameInstalled = -not (Compare-Object ($before.installed | Sort-Object) ($restoredState.installed | Sort-Object))
   Check 'restore installed packages' $sameInstalled
-  $sameDisabled = -not (Compare-Object ($before.disabled | Sort-Object) ($restoredState.disabled | Sort-Object))
+  $beforeDisabled = @($before.disabled | Sort-Object)
+  $afterDisabled = @($restoredState.disabled | Sort-Object)
+  $sameDisabled = (($beforeDisabled -join ',') -eq ($afterDisabled -join ','))
   Check 'restore disabled packages' $sameDisabled
   $settingsSame = $true
   foreach ($prop in $before.settings.PSObject.Properties) {

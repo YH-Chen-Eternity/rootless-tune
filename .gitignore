@@ -16,3 +16,4 @@ Thumbs.db
 /win-sandbox/shared/
 /win-sandbox/oem/*.exe
 /verify-output/
+/win-sandbox-artifacts/
