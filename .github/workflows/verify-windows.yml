@@ -54,6 +54,23 @@ jobs:
           }
           $summary = Get-Content verify-output\verify-summary.txt -Raw -ErrorAction SilentlyContinue
           if ($summary -notmatch 'RESULT: PASS') { exit 1 }
+      - name: Test adb auto-download flow
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path C:\AutoADBTest | Out-Null
+          Copy-Item C:\OEM\RootlessTune.exe C:\AutoADBTest\RootlessTune.exe -Force
+          Remove-Item C:\AutoADBTest\adb.exe -Force -ErrorAction SilentlyContinue
+          Remove-Item C:\AutoADBTest\platform-tools -Recurse -Force -ErrorAction SilentlyContinue
+          Remove-Item "$env:LOCALAPPDATA\RootlessTune" -Recurse -Force -ErrorAction SilentlyContinue
+          Remove-Item "$env:APPDATA\RootlessTune" -Recurse -Force -ErrorAction SilentlyContinue
+          powershell -NoProfile -ExecutionPolicy Bypass -File win-sandbox\oem\verify-adb-download.ps1 -AppDir 'C:\AutoADBTest' -ShareOut "$PWD\verify-output"
+          if (Test-Path verify-output\verify-adb-summary.txt) {
+            Get-Content verify-output\verify-adb-summary.txt -Raw | Write-Host
+          } else {
+            Write-Host "verify-adb-summary.txt missing"
+          }
+          $summary = Get-Content verify-output\verify-adb-summary.txt -Raw -ErrorAction SilentlyContinue
+          if ($summary -notmatch 'RESULT: PASS') { exit 1 }
       - name: Upload verification artifacts
         if: always()
         uses: actions/upload-artifact@v4
