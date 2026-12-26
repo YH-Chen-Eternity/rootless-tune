@@ -13,6 +13,15 @@
 
 ![icon](assets/app.png)
 
+## 下载
+
+- 直接下载 Windows 64 位 exe：[RootlessTune-Windows-x64.exe](https://github.com/YH-Chen-Eternity/rootless-tune/releases/download/v0.1.0/RootlessTune-Windows-x64.exe)
+- 完整包（exe + 使用说明 + README）：[RootlessTune-Windows-x64-v0.1.0.zip](https://github.com/YH-Chen-Eternity/rootless-tune/releases/download/v0.1.0/RootlessTune-Windows-x64-v0.1.0.zip)
+- 所有版本：[Releases](https://github.com/YH-Chen-Eternity/rootless-tune/releases)
+
+下载后双击 exe 即可使用；首次找不到 adb 时程序会询问并自动下载 Google 官方 platform-tools。
+校验值见 [SHA256SUMS.txt](https://github.com/YH-Chen-Eternity/rootless-tune/releases/download/v0.1.0/SHA256SUMS.txt)。
+
 ## 使用（Windows 10/11 64 位）
 
 1. 手机打开「开发者选项 → USB 调试」，用数据线连接电脑；手机弹窗中点「允许」。
