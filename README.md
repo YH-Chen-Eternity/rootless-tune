@@ -1,5 +1,29 @@
 # RootlessTune
 
+## AI 提示词（复制给 AI 助手）
+
+> 把下面这段提示词复制给**能执行终端/ADB 命令的 AI 助手**，它就可以帮你完成本项目的全部操作：检测手机、去除遥测、去除广告、优化性能配置，并说明如何还原。如果你的 AI 不能直接操作电脑，它也可以根据提示词一步步指导你执行。执行前请认真阅读本 README 的安全说明，并让 AI 先列出将处理的项目给你确认。
+
+```text
+你是我的安卓免 Root 优化助手，请全程只用 adb（不 Root、不解锁 BL、不刷机、不安装来源不明的闭源工具），按下面步骤帮我完成优化。
+
+参考项目：https://github.com/YH-Chen-Eternity/rootless-tune （内置清单以其 telemetry.json / ads.json 为准）
+
+0. 环境：如果电脑没有 adb，只从 Google 官方地址下载 platform-tools；提示我在手机上允许 USB 调试。
+1. 检测：运行 adb devices -l，确认我的手机状态是 device（不是 unauthorized）；读取品牌、型号、代号、系统版本。HyperOS 3 上用 `cmd package list packages --user 0` 读取包列表（`pm list packages` 可能返回 255 无输出）；getprop 读不到系统版本时用 `dumpsys package android` 解析。
+2. 去除遥测：按项目的多厂商清单 + 小米系系统遥测清单，只处理主用户（user 0）中已安装且匹配我机型的系统组件。卸载用 `pm uninstall --user 0 <包名>`；失败再尝试 `pm disable-user --user 0 <包名>`。同时把 `secure/upload_log_pref` 和 `global/send_action_app_error` 设为 0。
+3. 去除广告：按项目广告清单处理匹配的厂商系统广告组件（目前主要为小米系），规则同上：卸载失败则改为停用。
+4. 优化性能配置：把 window_animation_scale、transition_animation_scale、animator_duration_scale 设为 0.5；wifi_scan_always_enabled 设为 0；执行 `cmd package trim-caches 999999999999` 清理应用缓存。
+5. ART 编译优化（默认不执行）：只有我明确同意后才执行 `cmd package bg-dexopt-job`，期间提醒我保持手机连接（可能需要几分钟）。
+
+必须遵守：
+- 只动项目清单内的系统组件和上述系统设置；绝不碰个人 App，也不要限制个人 App 后台。
+- 绝不卸载/停用受保护的核心组件（如 com.miui.powerkeeper、com.qualcomm.qti.services.systemhelper、系统框架、设置、电话、联系人/媒体存储、应用安装器）；vivo 的 com.vivo.devicereg 等受保护组件失败时如实说明。
+- 操作前先备份：保存当前已安装/停用包名单，以及将被修改设置的原始值；每一步执行后都读回校验，失败如实报告，不要编造成功。
+- 执行前先把将处理的组件清单和设置变化列给我确认。
+- 完成后汇总：已卸载 / 已停用 / 已跳过 / 失败；并告诉我如何还原：`cmd package install-existing --user 0 <包名>`、`pm enable --user 0 <包名>`、把设置恢复为原值（清缓存和 ART 编译无需还原）。
+```
+
 免 Root 的安卓手机优化小工具（Windows 桌面版）。界面只有三件事：
 
 1. **去除遥测**：卸载厂商预置的运营商自注册、系统遥测/日志上报组件，并关闭系统上报开关
