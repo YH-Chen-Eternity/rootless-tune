@@ -514,12 +514,25 @@ func countNeeded(tasks []core.PackageTask) int {
 }
 
 func formatDeviceBox(d core.Device) string {
-	rom := ""
-	if d.ROMName != "" {
-		rom = " · " + d.ROMName
+	suffix := ""
+	switch {
+	case d.ROMName != "" && d.Build != "":
+		suffix = " · " + d.ROMName + "（" + d.Build + "）"
+	case d.ROMName != "":
+		suffix = " · " + d.ROMName
+	case d.Build != "":
+		suffix = " · " + d.Build
+	}
+	release := d.Release
+	if release == "" {
+		release = "未知版本"
+	}
+	sdk := d.SDK
+	if sdk == "" {
+		sdk = "未知"
 	}
 	return fmt.Sprintf("机型：%s %s\n系统：Android %s（SDK %s）%s\n代号：%s    序列号：%s",
-		d.Brand, d.Model, d.Release, d.SDK, rom, d.Codename, d.Serial)
+		d.Brand, d.Model, release, sdk, suffix, d.Codename, d.Serial)
 }
 
 func formatPreview(plan *core.Plan) string {

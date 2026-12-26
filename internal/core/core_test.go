@@ -74,9 +74,9 @@ func (f *fakeDevice) Shell(ctx context.Context, cmd string) (string, error) {
 	switch {
 	case strings.HasPrefix(cmd, "getprop "):
 		return f.props[strings.TrimPrefix(cmd, "getprop ")], nil
-	case cmd == "pm list packages --user 0":
+	case cmd == "cmd package list packages --user 0":
 		return "package:" + strings.Join(sortedKeys(f.installed), "\npackage:"), nil
-	case cmd == "pm list packages -u --user 0":
+	case cmd == "cmd package list packages -u --user 0":
 		all := map[string]bool{}
 		for p := range f.retained {
 			all[p] = true
@@ -85,7 +85,7 @@ func (f *fakeDevice) Shell(ctx context.Context, cmd string) (string, error) {
 			all[p] = true
 		}
 		return "package:" + strings.Join(sortedKeys(all), "\npackage:"), nil
-	case cmd == "pm list packages -d --user 0":
+	case cmd == "cmd package list packages -d --user 0":
 		return "package:" + strings.Join(sortedKeys(f.disabled), "\npackage:"), nil
 	case strings.HasPrefix(cmd, "pm uninstall --user 0 "):
 		pkg := strings.TrimPrefix(cmd, "pm uninstall --user 0 ")

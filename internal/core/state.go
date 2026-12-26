@@ -26,19 +26,22 @@ func listPackages(ctx context.Context, sh Shell, command string) (map[string]boo
 }
 
 // ListPackageStates classifies every package retained for user 0.
+// It uses `cmd package list packages` rather than `pm list packages`:
+// on HyperOS 3 (Redmi K60 Pro) the latter exits 255 with no output, while the
+// cmd form works and lists all packages.
 func ListPackageStates(ctx context.Context, sh Shell) (map[string]string, error) {
-	installed, err := listPackages(ctx, sh, "pm list packages --user 0")
+	installed, err := listPackages(ctx, sh, "cmd package list packages --user 0")
 	if err != nil {
 		return nil, fmt.Errorf("读取已安装应用失败：%w", err)
 	}
-	all, err := listPackages(ctx, sh, "pm list packages -u --user 0")
+	all, err := listPackages(ctx, sh, "cmd package list packages -u --user 0")
 	if err != nil {
 		all = map[string]bool{}
 		for p := range installed {
 			all[p] = true
 		}
 	}
-	disabled, _ := listPackages(ctx, sh, "pm list packages -d --user 0")
+	disabled, _ := listPackages(ctx, sh, "cmd package list packages -d --user 0")
 	states := make(map[string]string, len(all))
 	for p := range all {
 		states[p] = StateUninstalledRetained

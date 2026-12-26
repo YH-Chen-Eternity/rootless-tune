@@ -31,6 +31,7 @@ type Device struct {
 	Release      string `json:"release"`
 	SDK          string `json:"sdk"`
 	ROMName      string `json:"romName,omitempty"`
+	Build        string `json:"build,omitempty"`
 }
 
 type PackageTask struct {

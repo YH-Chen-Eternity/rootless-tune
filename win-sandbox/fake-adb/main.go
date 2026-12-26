@@ -144,15 +144,15 @@ func handleShell(s *State, cmd string) (string, error) {
 	switch {
 	case strings.HasPrefix(cmd, "getprop "):
 		return props(strings.TrimPrefix(cmd, "getprop ")), nil
-	case cmd == "pm list packages --user 0":
+	case cmd == "cmd package list packages --user 0":
 		return packageOutput(append([]string{}, s.Installed...)), nil
-	case cmd == "pm list packages -u --user 0":
+	case cmd == "cmd package list packages -u --user 0":
 		all := append([]string{}, s.Retained...)
 		for _, p := range s.Installed {
 			all = add(all, p)
 		}
 		return packageOutput(all), nil
-	case cmd == "pm list packages -d --user 0":
+	case cmd == "cmd package list packages -d --user 0":
 		var dis []string
 		for _, p := range s.Disabled {
 			if contains(s.Installed, p) {

@@ -1,0 +1,22 @@
+ADB DEVICE: serial=975eca19 state=device model=22127RK46C
+DEVICE: {Serial:975eca19 Brand:Redmi Manufacturer:Xiaomi Model:22127RK46C Codename:socrates Release:16 SDK:36 ROMName:V816 Build:OS3.0.304.0.WMKCNXM}
+BRANDS: [xiaomi]
+TELEMETRY matched 12 entries
+  - 联通 SystemHelper | com.mobiletools.systemhelper | state=uninstalled-retained | actionNeeded=false
+  - 小米 电信自注册 | com.xiaomi.registration | state=uninstalled-retained | actionNeeded=false
+  - 小米 移动 RegService | com.miui.dmregservice | state=uninstalled-retained | actionNeeded=false
+  - 安全中心 Onetrack | com.xiaomi.security.onetrack | state=uninstalled-retained | actionNeeded=false
+  - MiSight 遥测 | com.miui.misightservice | state=uninstalled-retained | actionNeeded=false
+  - 统计分析 | com.miui.analytics | state=uninstalled-retained | actionNeeded=false
+  - 用户反馈与日志收集 | com.miui.bugreport | state=uninstalled-retained | actionNeeded=false
+  - 底层日志抓取 | com.bsp.catchlog | state=uninstalled-retained | actionNeeded=false
+  - 系统跟踪 Traceur | com.android.traceur | state=uninstalled-retained | actionNeeded=false
+  - 数据上报代理 | com.xiaomi.otrpbroker | state=uninstalled-retained | actionNeeded=false
+  - A/B 实验云控 | com.xiaomi.ab | state=uninstalled-retained | actionNeeded=false
+  - 后台遥测守护 | com.miui.daemon | state=uninstalled-retained | actionNeeded=false
+ADS matched 4 entries
+  - MSA 系统广告 | com.miui.systemAdSolution | state=uninstalled-retained | actionNeeded=false
+  - 快应用服务框架 | com.miui.hybrid | state=uninstalled-retained | actionNeeded=false
+  - 小米画报 | com.mfashiongallery.emag | state=disabled | actionNeeded=false
+  - 内容中心 | com.miui.newhome | state=disabled | actionNeeded=false
+INSTALLED PACKAGES (cmd package list): 473, err=<nil>
