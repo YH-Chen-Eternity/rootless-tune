@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "name": "system-ads",
+  "source": "RootlessTune 真机验证（Xiaomi HyperOS 3）",
+  "entries": [
+    {
+      "id": "xiaomi-ad-solution",
+      "name": "MSA 系统广告",
+      "vendors": ["xiaomi"],
+      "package": "com.miui.systemAdSolution",
+      "verified": true,
+      "requires": "adb"
+    },
+    {
+      "id": "xiaomi-hybrid",
+      "name": "快应用服务框架",
+      "vendors": ["xiaomi"],
+      "package": "com.miui.hybrid",
+      "verified": true,
+      "requires": "adb"
+    },
+    {
+      "id": "xiaomi-fashiongallery",
+      "name": "小米画报",
+      "vendors": ["xiaomi"],
+      "package": "com.mfashiongallery.emag",
+      "verified": true,
+      "requires": "adb",
+      "note": "部分版本受保护，卸载失败时会自动改为停用"
+    },
+    {
+      "id": "xiaomi-newhome",
+      "name": "内容中心",
+      "vendors": ["xiaomi"],
+      "package": "com.miui.newhome",
+      "verified": true,
+      "requires": "adb",
+      "note": "部分版本受保护，卸载失败时会自动改为停用"
+    }
+  ]
+}

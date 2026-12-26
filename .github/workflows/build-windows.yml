@@ -1,0 +1,31 @@
+name: build-windows
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "stable"
+          cache: true
+      - name: Test
+        run: go test ./...
+      - name: Build
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path dist | Out-Null
+          $env:GOOS = "windows"
+          $env:GOARCH = "amd64"
+          $env:CGO_ENABLED = "0"
+          go build -trimpath -ldflags "-H=windowsgui -s -w" -o dist/RootlessTune-Windows-x64.exe ./cmd/rootless-tune
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: RootlessTune-Windows-x64
+          path: dist/RootlessTune-Windows-x64.exe

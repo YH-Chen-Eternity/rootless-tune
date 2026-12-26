@@ -1,0 +1,16 @@
+RootlessTune includes a carrier telemetry component list derived from
+TelemetryCleaner:
+
+  https://github.com/Eynnzerr/TelemetryCleaner
+  Copyright (c) 2026 Eynnzerr
+  Licensed under the MIT License
+
+The names of the components and their verification status were taken from the
+TelemetryCleaner README catalogue. See the repository for the original list,
+analysis reports and user feedback:
+
+  https://github.com/Eynnzerr/TelemetryCleaner#内置组件清单
+
+TelemetryCleaner is an Android application that uses Shizuku / Dhizuku / Root;
+RootlessTune is an independent Windows desktop ADB tool and is not affiliated
+with TelemetryCleaner or any device vendor.

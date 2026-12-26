@@ -1,0 +1,12 @@
+# build output
+/dist/
+/artifacts/
+*.tmp
+*.test
+*.out
+
+# editor / OS
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

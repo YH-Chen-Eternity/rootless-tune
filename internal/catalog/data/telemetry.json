@@ -1,0 +1,218 @@
+{
+  "schema": 1,
+  "name": "telemetry-carrier",
+  "source": "https://github.com/Eynnzerr/TelemetryCleaner (MIT)",
+  "entries": [
+    {
+      "id": "unicom-systemhelper",
+      "name": "联通 SystemHelper",
+      "vendors": ["*"],
+      "carriers": ["中国联通"],
+      "package": "com.mobiletools.systemhelper",
+      "verified": true,
+      "requires": "adb"
+    },
+    {
+      "id": "oppo-ctautoregist",
+      "name": "OPPO 电信自注册",
+      "vendors": ["oppo"],
+      "carriers": ["中国电信"],
+      "package": "com.oppo.ctautoregist",
+      "verified": true,
+      "requires": "adb"
+    },
+    {
+      "id": "oppo-regservice",
+      "name": "OPPO 移动 RegService",
+      "vendors": ["oppo"],
+      "carriers": ["中国移动"],
+      "package": "com.coloros.regservice",
+      "verified": true,
+      "requires": "adb"
+    },
+    {
+      "id": "xiaomi-registration",
+      "name": "小米 电信自注册",
+      "vendors": ["xiaomi"],
+      "carriers": ["中国电信"],
+      "package": "com.xiaomi.registration",
+      "verified": true,
+      "requires": "adb"
+    },
+    {
+      "id": "xiaomi-dmregservice",
+      "name": "小米 移动 RegService",
+      "vendors": ["xiaomi"],
+      "carriers": ["中国移动"],
+      "package": "com.miui.dmregservice",
+      "verified": true,
+      "requires": "adb"
+    },
+    {
+      "id": "vivo-devicereg",
+      "name": "vivo 运营商自注册",
+      "vendors": ["vivo"],
+      "carriers": ["中国移动", "中国电信"],
+      "package": "com.vivo.devicereg",
+      "verified": true,
+      "requires": "dhizuku-or-root",
+      "note": "受系统保护，纯 ADB/Shizuku 通常无法卸载，需要手机端 TelemetryCleaner + Dhizuku 增强或 Root"
+    },
+    {
+      "id": "huawei-ueinfocheck",
+      "name": "华为 UEInfoCheck",
+      "vendors": ["huawei"],
+      "carriers": ["中国电信", "中国联通"],
+      "package": "com.huawei.android.UEInfoCheck",
+      "verified": true,
+      "requires": "adb"
+    },
+    {
+      "id": "huawei-autoregsms",
+      "name": "华为 AutoRegSms",
+      "vendors": ["huawei"],
+      "carriers": ["中国电信"],
+      "package": "com.huawei.android.AutoRegSms",
+      "verified": true,
+      "requires": "adb"
+    },
+    {
+      "id": "huawei-regservice",
+      "name": "华为 RegService",
+      "vendors": ["huawei"],
+      "carriers": ["中国移动"],
+      "package": "com.huawei.regservice",
+      "verified": true,
+      "requires": "adb"
+    },
+    {
+      "id": "honor-ueinfocheck",
+      "name": "荣耀 UEInfoCheck",
+      "vendors": ["honor"],
+      "carriers": ["中国电信", "中国联通"],
+      "package": "com.hihonor.android.UEInfoCheck",
+      "verified": true,
+      "requires": "adb"
+    },
+    {
+      "id": "honor-autoregsms",
+      "name": "荣耀 AutoRegSms",
+      "vendors": ["honor"],
+      "carriers": ["中国电信"],
+      "package": "com.hihonor.android.AutoRegSms",
+      "verified": true,
+      "requires": "adb"
+    },
+    {
+      "id": "honor-regservice",
+      "name": "荣耀 RegService",
+      "vendors": ["honor"],
+      "carriers": ["中国移动"],
+      "package": "com.hihonor.regservice",
+      "verified": true,
+      "requires": "adb"
+    },
+    {
+      "id": "meizu-regservice",
+      "name": "魅族 RegService",
+      "vendors": ["meizu"],
+      "carriers": ["中国移动"],
+      "package": "com.meizu.regservice",
+      "verified": true,
+      "requires": "adb"
+    },
+    {
+      "id": "motorola-regservice",
+      "name": "摩托罗拉 RegService",
+      "vendors": ["motorola"],
+      "carriers": ["中国移动", "中国电信"],
+      "package": "com.motorola.regservice",
+      "verified": false,
+      "requires": "adb",
+      "note": "尚未在真机验证卸载，请谨慎"
+    },
+    {
+      "id": "nubia-register",
+      "name": "初代红魔 电信自注册",
+      "vendors": ["nubia"],
+      "carriers": ["中国电信"],
+      "package": "cn.nubia.register",
+      "verified": false,
+      "requires": "adb",
+      "note": "尚未在真机验证卸载，请谨慎"
+    },
+    {
+      "id": "xiaomi-security-onetrack",
+      "name": "安全中心 Onetrack",
+      "vendors": ["xiaomi"],
+      "package": "com.xiaomi.security.onetrack",
+      "verified": true,
+      "requires": "adb"
+    },
+    {
+      "id": "xiaomi-misight",
+      "name": "MiSight 遥测",
+      "vendors": ["xiaomi"],
+      "package": "com.miui.misightservice",
+      "verified": true,
+      "requires": "adb"
+    },
+    {
+      "id": "xiaomi-analytics",
+      "name": "统计分析",
+      "vendors": ["xiaomi"],
+      "package": "com.miui.analytics",
+      "verified": true,
+      "requires": "adb",
+      "note": "卸载后建议等待约 15 秒再重启，避免系统未落盘导致恢复"
+    },
+    {
+      "id": "xiaomi-bugreport",
+      "name": "用户反馈与日志收集",
+      "vendors": ["xiaomi"],
+      "package": "com.miui.bugreport",
+      "verified": true,
+      "requires": "adb"
+    },
+    {
+      "id": "xiaomi-catchlog",
+      "name": "底层日志抓取",
+      "vendors": ["xiaomi"],
+      "package": "com.bsp.catchlog",
+      "verified": true,
+      "requires": "adb"
+    },
+    {
+      "id": "xiaomi-traceur",
+      "name": "系统跟踪 Traceur",
+      "vendors": ["xiaomi"],
+      "package": "com.android.traceur",
+      "verified": true,
+      "requires": "adb"
+    },
+    {
+      "id": "xiaomi-otrpbroker",
+      "name": "数据上报代理",
+      "vendors": ["xiaomi"],
+      "package": "com.xiaomi.otrpbroker",
+      "verified": true,
+      "requires": "adb"
+    },
+    {
+      "id": "xiaomi-ab",
+      "name": "A/B 实验云控",
+      "vendors": ["xiaomi"],
+      "package": "com.xiaomi.ab",
+      "verified": true,
+      "requires": "adb"
+    },
+    {
+      "id": "xiaomi-daemon",
+      "name": "后台遥测守护",
+      "vendors": ["xiaomi"],
+      "package": "com.miui.daemon",
+      "verified": true,
+      "requires": "adb"
+    }
+  ]
+}
