@@ -217,6 +217,17 @@ func (a *App) clearLog() {
 	}
 }
 
+func crlf(s string) string {
+	s = strings.ReplaceAll(s, "\r\n", "\n")
+	return strings.ReplaceAll(s, "\n", "\r\n")
+}
+
+func (a *App) setDeviceText(text string) {
+	if a.deviceBox != nil {
+		_ = a.deviceBox.SetText(crlf(text))
+	}
+}
+
 func (a *App) appendLog(line string) {
 	if a.logText == "" {
 		a.logText = line
@@ -224,7 +235,7 @@ func (a *App) appendLog(line string) {
 		a.logText += "\n" + line
 	}
 	if a.logBox != nil {
-		_ = a.logBox.SetText(a.logText)
+		_ = a.logBox.SetText(crlf(a.logText))
 		l := a.logBox.TextLength()
 		a.logBox.SetTextSelection(l, l)
 		a.logBox.ScrollToCaret()
@@ -253,7 +264,7 @@ func (a *App) onRefreshClicked() {
 		a.serial = ""
 		a.plan = nil
 		if a.deviceBox != nil {
-			_ = a.deviceBox.SetText("未找到 adb")
+			a.setDeviceText("未找到 adb")
 		}
 		a.clearLog()
 		a.appendLog("未找到 adb。请安装 Android SDK platform-tools 并加入 PATH，然后点击「刷新设备」。")
@@ -307,7 +318,7 @@ func (a *App) startDownloadADB() {
 func (a *App) startRefresh() {
 	a.setBusy(true, "正在检测设备...")
 	adbPath := a.adbPath
-	_ = a.deviceBox.SetText("正在检测设备...")
+	a.setDeviceText("正在检测设备...")
 	go func() {
 		dev, err := adb.SelectDevice(context.Background(), adbPath)
 		if err != nil {
@@ -315,7 +326,7 @@ func (a *App) startRefresh() {
 				a.deviceOK = false
 				a.serial = ""
 				a.plan = nil
-				_ = a.deviceBox.SetText("未检测到可用设备")
+				a.setDeviceText("未检测到可用设备")
 				a.clearLog()
 				a.appendLog("检测设备失败：" + err.Error())
 				a.setBusy(false, "未检测到设备")
@@ -329,7 +340,7 @@ func (a *App) startRefresh() {
 				a.deviceOK = false
 				a.serial = ""
 				a.plan = nil
-				_ = a.deviceBox.SetText("读取设备信息失败")
+				a.setDeviceText("读取设备信息失败")
 				a.clearLog()
 				a.appendLog("读取设备信息失败：" + err.Error())
 				a.setBusy(false, "设备读取失败")
@@ -340,7 +351,7 @@ func (a *App) startRefresh() {
 			a.deviceOK = true
 			a.serial = dev.Serial
 			a.plan = &plan
-			_ = a.deviceBox.SetText(formatDeviceBox(plan.Device))
+			a.setDeviceText(formatDeviceBox(plan.Device))
 			a.clearLog()
 			a.appendLog(formatPreview(&plan))
 			a.setBusy(false, "设备已连接")

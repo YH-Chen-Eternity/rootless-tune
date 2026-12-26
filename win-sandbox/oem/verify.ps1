@@ -1,5 +1,4 @@
-﻿
-param(
+﻿param(
   [string]$AppDir = 'C:\OEM',
   [string]$ShareOut = 'Z:\verify-output',
   [string]$VerifyDir = 'C:\RootlessTuneVerify'
@@ -16,14 +15,99 @@ Remove-Item -Force -ErrorAction SilentlyContinue (Join-Path $VerifyDir 'state.js
 
 Add-Type @"
 using System;
+using System.Text;
+using System.Collections.Generic;
 using System.Runtime.InteropServices;
-public static class Native {
+using System.Text.RegularExpressions;
+using System.Threading;
+
+public static class Win32 {
+  public delegate bool EnumWindowsProc(IntPtr hWnd, IntPtr lParam);
   [DllImport("kernel32.dll")] public static extern IntPtr GetConsoleWindow();
   [DllImport("user32.dll")] public static extern bool ShowWindow(IntPtr hWnd, int nCmdShow);
   [DllImport("user32.dll")] public static extern bool PostMessage(IntPtr hWnd, uint Msg, IntPtr wParam, IntPtr lParam);
+  [DllImport("user32.dll", CharSet = CharSet.Unicode)] static extern IntPtr FindWindow(string lpClassName, string lpWindowName);
+  [DllImport("user32.dll", CharSet = CharSet.Unicode)] static extern int GetWindowText(IntPtr hWnd, StringBuilder lpString, int nMaxCount);
+  [DllImport("user32.dll", CharSet = CharSet.Unicode)] static extern int GetWindowTextLength(IntPtr hWnd);
+  [DllImport("user32.dll", CharSet = CharSet.Unicode)] static extern int GetClassName(IntPtr hWnd, StringBuilder lpClassName, int nMaxCount);
+  [DllImport("user32.dll", CharSet = CharSet.Unicode)] static extern IntPtr SendMessage(IntPtr hWnd, uint Msg, IntPtr wParam, StringBuilder lParam);
+  [DllImport("user32.dll")] static extern bool EnumChildWindows(IntPtr hWndParent, EnumWindowsProc lpEnumFunc, IntPtr lParam);
+  [DllImport("user32.dll")] static extern bool EnumWindows(EnumWindowsProc lpEnumFunc, IntPtr lParam);
+
+  public static IntPtr WaitWindow(string title, int timeoutMs) {
+    int end = Environment.TickCount + timeoutMs;
+    while (Environment.TickCount < end) {
+      IntPtr h = FindWindow(null, title);
+      if (h != IntPtr.Zero) return h;
+      Thread.Sleep(200);
+    }
+    return IntPtr.Zero;
+  }
+  public static string WindowTitle(IntPtr hWnd) {
+    int len = GetWindowTextLength(hWnd);
+    var sb = new StringBuilder(len + 2);
+    GetWindowText(hWnd, sb, sb.Capacity);
+    return sb.ToString();
+  }
+  public static string ClassName(IntPtr hWnd) {
+    var sb = new StringBuilder(256);
+    GetClassName(hWnd, sb, sb.Capacity);
+    return sb.ToString();
+  }
+  public static string EditText(IntPtr hWnd) {
+    int len = GetWindowTextLength(hWnd);
+    var sb = new StringBuilder(len + 2);
+    SendMessage(hWnd, 0x000D, (IntPtr)sb.Capacity, sb);
+    return sb.ToString();
+  }
+  public static string[] EditTexts(IntPtr parent) {
+    var list = new List<string>();
+    EnumChildWindows(parent, delegate(IntPtr h, IntPtr l) {
+      if (ClassName(h) == "Edit") {
+        string t = EditText(h);
+        if (t.Length > 0) list.Add(t);
+      }
+      return true;
+    }, IntPtr.Zero);
+    return list.ToArray();
+  }
+  public static string[] ChildButtonTexts(IntPtr parent) {
+    var list = new List<string>();
+    EnumChildWindows(parent, delegate(IntPtr h, IntPtr l) {
+      if (ClassName(h) == "Button") list.Add(WindowTitle(h));
+      return true;
+    }, IntPtr.Zero);
+    return list.ToArray();
+  }
+  public static IntPtr FindChildButton(IntPtr parent, string pattern) {
+    IntPtr found = IntPtr.Zero;
+    EnumChildWindows(parent, delegate(IntPtr h, IntPtr l) {
+      if (ClassName(h) == "Button") {
+        string t = WindowTitle(h);
+        if (Regex.IsMatch(t, pattern, RegexOptions.IgnoreCase)) {
+          found = h;
+          return false;
+        }
+      }
+      return true;
+    }, IntPtr.Zero);
+    return found;
+  }
+  public static string[] TopWindowTitles() {
+    var list = new List<string>();
+    EnumWindows(delegate(IntPtr h, IntPtr l) {
+      string t = WindowTitle(h);
+      if (t.Length > 0) list.Add(t);
+      return true;
+    }, IntPtr.Zero);
+    return list.ToArray();
+  }
+  public static void Click(IntPtr hWnd) {
+    PostMessage(hWnd, 0x00F5, IntPtr.Zero, IntPtr.Zero);
+  }
 }
 "@
-[Native]::ShowWindow([Native]::GetConsoleWindow(), 0) | Out-Null
+[Win32]::ShowWindow([Win32]::GetConsoleWindow(), 0) | Out-Null
 
 $logPath = Join-Path $VerifyDir 'verify.log'
 function Log([string]$m) {
@@ -89,38 +173,29 @@ function Find-Button($win, [string]$namePattern, [int]$timeoutSec = 30, [bool]$n
   }
   return $null
 }
-function Click($el) {
+function Click-Element($el) {
   if ($null -eq $el) { throw 'click target is null' }
   $h = [IntPtr]$el.Current.NativeWindowHandle
   Log ("click '" + $el.Current.Name + "' hwnd=" + $h)
-  [Native]::PostMessage($h, 0x00F5, [IntPtr]::Zero, [IntPtr]::Zero) | Out-Null
+  [Win32]::Click($h)
 }
-function Click-Dialog([string]$title, [string]$pattern, [int]$timeoutSec = 60) {
-  $dlg = Find-Window $title $timeoutSec
-  if ($null -eq $dlg) { throw ("dialog '" + $title + "' not found") }
+function Click-DialogButton([IntPtr]$dlg, [string]$pattern) {
   Start-Sleep -Milliseconds 500
-  $btn = Find-Button $dlg $pattern 10 $false
-  if ($null -eq $btn) {
-    $names = @()
-    foreach ($b in Find-Buttons $dlg) { $names += $b.Current.Name }
-    throw ("button '" + $pattern + "' not found in dialog '" + $title + "' (buttons: " + ($names -join ', ') + ")")
+  $btn = [Win32]::FindChildButton($dlg, $pattern)
+  if ($btn -eq [IntPtr]::Zero) {
+    $names = [Win32]::ChildButtonTexts($dlg)
+    throw ("button '" + $pattern + "' not found (buttons: " + ($names -join ', ') + ")")
   }
-  Click $btn
-  Start-Sleep -Milliseconds 400
+  Log ("click dialog button '" + [Win32]::WindowTitle($btn) + "'")
+  [Win32]::Click($btn)
+  Start-Sleep -Milliseconds 500
 }
-function Get-Edits($win) {
-  $cond = New-Object System.Windows.Automation.PropertyCondition(
-    [System.Windows.Automation.AutomationElement]::ControlTypeProperty,
-    [System.Windows.Automation.ControlType]::Edit)
-  $edits = $win.FindAll([System.Windows.Automation.TreeScope]::Descendants, $cond)
-  $out = @()
-  foreach ($e in $edits) {
-    try {
-      $vp = $e.GetCurrentPattern([System.Windows.Automation.ValuePattern]::Pattern)
-      $out += $vp.Current.Value
-    } catch {}
+function Wait-Dialog([string]$title, [int]$timeoutSec = 60) {
+  $h = [Win32]::WaitWindow($title, $timeoutSec * 1000)
+  if ($h -eq [IntPtr]::Zero) {
+    throw ("dialog '" + $title + "' not found; top windows: " + ([Win32]::TopWindowTitles() -join ' | '))
   }
-  return $out
+  return $h
 }
 function Get-Setting($state, [string]$key) {
   $p = $state.settings.PSObject.Properties[$key]
@@ -152,34 +227,36 @@ try {
   $main = Find-Window 'RootlessTune*' 90
   Check 'main window appears' ($null -ne $main)
   if ($null -eq $main) { throw 'main window not found' }
+  $mainHwnd = [IntPtr]$main.Current.NativeWindowHandle
   Start-Sleep -Seconds 2
   $optBtn = Find-Button $main '*一键优化*' 60 $true
   Check 'optimize button enabled (device detected)' ($null -ne $optBtn)
   if ($null -eq $optBtn) { throw 'optimize button not enabled' }
   Start-Sleep -Seconds 1
   Screenshot '01_preview.png'
-  $edits = (Get-Edits $main) -join "`n"
+  $edits = ([Win32]::EditTexts($mainHwnd)) -join "`n"
   Log ("PREVIEW EDITS:`n" + $edits)
   Check 'preview lists com.miui.analytics' ($edits -like '*com.miui.analytics*')
   Check 'preview lists com.mobiletools.systemhelper' ($edits -like '*com.mobiletools.systemhelper*')
   Check 'preview lists com.miui.systemAdSolution' ($edits -like '*com.miui.systemAdSolution*')
+  Check 'preview shows multiline device info' ($edits -like '*机型：*`r`n系统：*')
   Start-Sleep -Milliseconds 500
   Copy-Artifact (Join-Path $VerifyDir 'state.json') 'state-before.json'
 
-  Click $optBtn
-  $confirm = Find-Window '确认优化' 20
-  Check 'confirm optimize dialog appears' ($null -ne $confirm)
+  Click-Element $optBtn
+  $confirmHwnd = Wait-Dialog '确认优化' 20
+  Check 'confirm optimize dialog appears' ($confirmHwnd -ne [IntPtr]::Zero)
   Screenshot '02_confirm.png'
-  Click-Dialog '确认优化' '*是*' 20
-  $done = Find-Window '优化完成' 120
-  Check 'optimize completion dialog appears' ($null -ne $done)
+  Click-DialogButton $confirmHwnd '^(是|Yes)'
+  $doneHwnd = Wait-Dialog '优化完成' 120
+  Check 'optimize completion dialog appears' ($doneHwnd -ne [IntPtr]::Zero)
   Screenshot '03_optimized_dialog.png'
   Copy-Artifact (Join-Path $VerifyDir 'state.json') 'state-after-optimize.json'
   Copy-Artifact (Join-Path $appData 'last-snapshot.json') 'snapshot-after-optimize.json'
-  Click-Dialog '优化完成' '*确定*' 20
+  Click-DialogButton $doneHwnd '^(确定|OK)'
   Start-Sleep -Seconds 1
   Screenshot '04_optimized_result.png'
-  $editsAfter = (Get-Edits $main) -join "`n"
+  $editsAfter = ([Win32]::EditTexts($mainHwnd)) -join "`n"
   Log ("AFTER-OPTIMIZE EDITS:`n" + $editsAfter)
   Check 'result log shows 已卸载' ($editsAfter -like '*已卸载*')
   Check 'result log shows 已停用' ($editsAfter -like '*已停用*')
@@ -188,19 +265,19 @@ try {
   $restoreBtn = Find-Button $main '*还原上次优化*' 20 $true
   Check 'restore button enabled after optimize' ($null -ne $restoreBtn)
   if ($null -eq $restoreBtn) { throw 'restore button not enabled' }
-  Click $restoreBtn
-  $confirm2 = Find-Window '还原上次优化' 20
-  Check 'restore confirm dialog appears' ($null -ne $confirm2)
+  Click-Element $restoreBtn
+  $confirm2Hwnd = Wait-Dialog '还原上次优化' 20
+  Check 'restore confirm dialog appears' ($confirm2Hwnd -ne [IntPtr]::Zero)
   Screenshot '05_restore_confirm.png'
-  Click-Dialog '还原上次优化' '*是*' 20
-  $restored = Find-Window '还原完成' 120
-  Check 'restore completion dialog appears' ($null -ne $restored)
+  Click-DialogButton $confirm2Hwnd '^(是|Yes)'
+  $restoredHwnd = Wait-Dialog '还原完成' 120
+  Check 'restore completion dialog appears' ($restoredHwnd -ne [IntPtr]::Zero)
   Screenshot '06_restore_dialog.png'
   Copy-Artifact (Join-Path $VerifyDir 'state.json') 'state-after-restore.json'
-  Click-Dialog '还原完成' '*确定*' 20
+  Click-DialogButton $restoredHwnd '^(确定|OK)'
   Start-Sleep -Seconds 1
   Screenshot '07_restored_result.png'
-  $editsRestored = (Get-Edits $main) -join "`n"
+  $editsRestored = ([Win32]::EditTexts($mainHwnd)) -join "`n"
   Log ("AFTER-RESTORE EDITS:`n" + $editsRestored)
 
   $before = Get-Content (Join-Path $VerifyDir 'state-before.json') -Raw -Encoding UTF8 | ConvertFrom-Json

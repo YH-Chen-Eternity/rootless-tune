@@ -1,0 +1,21 @@
+2026-12-26 14:04:45	CALL devices -l
+2026-12-26 14:04:45	CALL -s FAKE123 shell getprop ro.product.brand
+2026-12-26 14:04:45	OUT getprop ro.product.brand :: Redmi
+2026-12-26 14:04:45	CALL -s FAKE123 shell getprop ro.product.manufacturer
+2026-12-26 14:04:45	OUT getprop ro.product.manufacturer :: Xiaomi
+2026-12-26 14:04:45	CALL -s FAKE123 shell getprop ro.product.model
+2026-12-26 14:04:45	OUT getprop ro.product.model :: 22127RK46C
+2026-12-26 14:04:45	CALL -s FAKE123 shell getprop ro.product.device
+2026-12-26 14:04:45	OUT getprop ro.product.device :: socrates
+2026-12-26 14:04:45	CALL -s FAKE123 shell getprop ro.build.version.release
+2026-12-26 14:04:45	OUT getprop ro.build.version.release :: 16
+2026-12-26 14:04:46	CALL -s FAKE123 shell getprop ro.build.version.sdk
+2026-12-26 14:04:46	OUT getprop ro.build.version.sdk :: 36
+2026-12-26 14:04:46	CALL -s FAKE123 shell getprop ro.miui.ui.version.name
+2026-12-26 14:04:46	OUT getprop ro.miui.ui.version.name :: V816
+2026-12-26 14:04:46	CALL -s FAKE123 shell pm list packages --user 0
+2026-12-26 14:04:46	OUT pm list packages --user 0 :: package:com.mfashiongallery.emag\npackage:com.miui.analytics\npackage:com.miui.powerkeeper\npackage:com.miui.systemAdSolution\npackage:com.mobiletools.systemhelper\npackage:com.oppo.ctautoregist\npackage:com.tencent.mm\npackage:com.xiaomi.registration
+2026-12-26 14:04:46	CALL -s FAKE123 shell pm list packages -u --user 0
+2026-12-26 14:04:46	OUT pm list packages -u --user 0 :: package:com.mfashiongallery.emag\npackage:com.miui.analytics\npackage:com.miui.newhome\npackage:com.miui.powerkeeper\npackage:com.miui.systemAdSolution\npackage:com.mobiletools.systemhelper\npackage:com.oppo.ctautoregist\npackage:com.tencent.mm\npackage:com.xiaomi.registration
+2026-12-26 14:04:46	CALL -s FAKE123 shell pm list packages -d --user 0
+2026-12-26 14:04:46	OUT pm list packages -d --user 0 :: 
