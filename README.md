@@ -58,23 +58,15 @@
 - 卸载后的系统组件可能被 OTA 或应用商店更新**恢复**，重新运行即可；还原只针对上次快照记录的改动
 - 所有操作在本机完成，程序不采集/上传数据；唯一的联网行为是首次缺失 adb 时下载 Google 官方 platform-tools（需你点确认）
 
-## Windows 沙箱验证（已通过）
+## 使用截图
 
-验证工作流：[`verify-windows.yml`](.github/workflows/verify-windows.yml)，在 GitHub Actions 的真实 Windows runner 上执行：
+预览：
 
-1. 编译 `RootlessTune.exe` 和假 `adb.exe`（模拟 Redmi K60 Pro / HyperOS 3，具备包状态、设置、缓存和 dexopt 行为）
-2. 启动 GUI，用 UI Automation 依次点击「一键优化」「确认」「还原上次优化」「确认」
-3. 断言：4 个遥测/广告组件被卸载、`com.mfashiongallery.emag` 卸载失败后自动降级停用、无关/OEM 保护/用户 App 未被动、6 个系统设置生效、缓存释放 10 GB、ART 编译优化完成、还原后包与设置全部恢复
-4. 上传截图、`verify.log`、`adb.log`、状态快照
+![preview](docs/screenshots/preview.png)
 
-最近一次结果：`RESULT: PASS / FAILURES: 0`（35 项断言全部通过）。产物见 [`docs/verification/verify.log`](docs/verification/verify.log)、[`docs/verification/verify-summary.txt`](docs/verification/verify-summary.txt) 与截图：
+优化完成：
 
-![preview](docs/verification/01_preview.png)
-![result](docs/verification/04_optimized_result.png)
-
-验证中发现并修复的问题：文本框 `\n` 未转 `\r\n` 导致 Windows 多行文本显示成一行。
-
-如需在本机 Linux 上自建 KVM Windows 虚拟机验证，见 [`win-sandbox/README.md`](win-sandbox/README.md)。
+![result](docs/screenshots/result.png)
 
 ## 构建
 
