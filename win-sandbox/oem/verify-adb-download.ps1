@@ -207,17 +207,15 @@ try {
   Log 'clicked Yes on adb download prompt'
 
   $deadline = (Get-Date).AddSeconds(240)
-  $ready = $false
+  $exported = $false
   while ((Get-Date) -lt $deadline) {
-    if (Test-Path $adbPath) {
-      $edits = ([Win32]::EditTexts($mainHwnd)) -join "`n"
-      if ($edits -like '*检测设备失败*' -or $edits -like '*adb 已就绪*') {
-        $ready = $true
-        break
-      }
+    if ((Test-Path $adbPath) -and (Test-Path (Join-Path (Join-Path $cacheRoot 'platform-tools') 'AdbWinApi.dll'))) {
+      $exported = $true
+      break
     }
     Start-Sleep -Milliseconds 500
   }
+  Log ("download extraction finished=" + $exported)
   Check 'adb.exe downloaded to cache dir' (Test-Path $adbPath)
   $ptDir = Join-Path $cacheRoot 'platform-tools'
   $files = @()
@@ -231,10 +229,21 @@ try {
     Check 'downloaded adb.exe is plausible size' ($size -gt 1MB)
     Log ("adb.exe size=" + $size)
   }
-  Start-Sleep -Seconds 2
+  $deadline = (Get-Date).AddSeconds(180)
+  $detectDone = $false
+  while ((Get-Date) -lt $deadline) {
+    if (Test-Path $adbPath) {
+      $edits = ([Win32]::EditTexts($mainHwnd)) -join "`n"
+      if ($edits -like '*检测设备失败*' -and $edits -like '*未检测到可用设备*') {
+        $detectDone = $true
+        break
+      }
+    }
+    Start-Sleep -Milliseconds 500
+  }
   $edits = ([Win32]::EditTexts($mainHwnd)) -join "`n"
   Log ("AFTER-DOWNLOAD EDITS:`n" + $edits)
-  Check 'app log shows device detection after adb ready' ($edits -like '*检测设备失败*')
+  Check 'app log shows device detection after adb ready' $detectDone
   Check 'post-download status shows no device' ($edits -like '*未检测到可用设备*' -or $edits -like '*未检测到手机*')
   Screenshot '09_adb_downloaded.png'
 
