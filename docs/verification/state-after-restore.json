@@ -1,0 +1,33 @@
+{
+  "installed": [
+    "com.mfashiongallery.emag",
+    "com.oppo.ctautoregist",
+    "com.miui.powerkeeper",
+    "com.tencent.mm",
+    "com.mobiletools.systemhelper",
+    "com.xiaomi.registration",
+    "com.miui.analytics",
+    "com.miui.systemAdSolution"
+  ],
+  "retained": [
+    "com.miui.analytics",
+    "com.mobiletools.systemhelper",
+    "com.xiaomi.registration",
+    "com.miui.systemAdSolution",
+    "com.mfashiongallery.emag",
+    "com.oppo.ctautoregist",
+    "com.miui.powerkeeper",
+    "com.tencent.mm",
+    "com.miui.newhome"
+  ],
+  "disabled": [],
+  "settings": {
+    "global/animator_duration_scale": "1.0",
+    "global/send_action_app_error": "1",
+    "global/transition_animation_scale": "1.0",
+    "global/wifi_scan_always_enabled": "1",
+    "global/window_animation_scale": "1.0",
+    "secure/upload_log_pref": "1"
+  },
+  "dfAvailableKB": 54525952
+}

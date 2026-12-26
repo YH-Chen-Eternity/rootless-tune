@@ -1,0 +1,149 @@
+2026-12-26 14:14:49	CALL devices -l
+2026-12-26 14:14:49	CALL -s FAKE123 shell getprop ro.product.brand
+2026-12-26 14:14:49	OUT getprop ro.product.brand :: Redmi
+2026-12-26 14:14:49	CALL -s FAKE123 shell getprop ro.product.manufacturer
+2026-12-26 14:14:49	OUT getprop ro.product.manufacturer :: Xiaomi
+2026-12-26 14:14:49	CALL -s FAKE123 shell getprop ro.product.model
+2026-12-26 14:14:49	OUT getprop ro.product.model :: 22127RK46C
+2026-12-26 14:14:49	CALL -s FAKE123 shell getprop ro.product.device
+2026-12-26 14:14:49	OUT getprop ro.product.device :: socrates
+2026-12-26 14:14:49	CALL -s FAKE123 shell getprop ro.build.version.release
+2026-12-26 14:14:50	OUT getprop ro.build.version.release :: 16
+2026-12-26 14:14:50	CALL -s FAKE123 shell getprop ro.build.version.sdk
+2026-12-26 14:14:50	OUT getprop ro.build.version.sdk :: 36
+2026-12-26 14:14:50	CALL -s FAKE123 shell getprop ro.miui.ui.version.name
+2026-12-26 14:14:50	OUT getprop ro.miui.ui.version.name :: V816
+2026-12-26 14:14:50	CALL -s FAKE123 shell pm list packages --user 0
+2026-12-26 14:14:50	OUT pm list packages --user 0 :: package:com.mfashiongallery.emag\npackage:com.miui.analytics\npackage:com.miui.powerkeeper\npackage:com.miui.systemAdSolution\npackage:com.mobiletools.systemhelper\npackage:com.oppo.ctautoregist\npackage:com.tencent.mm\npackage:com.xiaomi.registration
+2026-12-26 14:14:50	CALL -s FAKE123 shell pm list packages -u --user 0
+2026-12-26 14:14:50	OUT pm list packages -u --user 0 :: package:com.mfashiongallery.emag\npackage:com.miui.analytics\npackage:com.miui.newhome\npackage:com.miui.powerkeeper\npackage:com.miui.systemAdSolution\npackage:com.mobiletools.systemhelper\npackage:com.oppo.ctautoregist\npackage:com.tencent.mm\npackage:com.xiaomi.registration
+2026-12-26 14:14:50	CALL -s FAKE123 shell pm list packages -d --user 0
+2026-12-26 14:14:50	OUT pm list packages -d --user 0 :: 
+2026-12-26 14:14:55	CALL -s FAKE123 shell getprop ro.product.brand
+2026-12-26 14:14:55	OUT getprop ro.product.brand :: Redmi
+2026-12-26 14:14:55	CALL -s FAKE123 shell getprop ro.product.manufacturer
+2026-12-26 14:14:55	OUT getprop ro.product.manufacturer :: Xiaomi
+2026-12-26 14:14:55	CALL -s FAKE123 shell getprop ro.product.model
+2026-12-26 14:14:55	OUT getprop ro.product.model :: 22127RK46C
+2026-12-26 14:14:55	CALL -s FAKE123 shell getprop ro.product.device
+2026-12-26 14:14:55	OUT getprop ro.product.device :: socrates
+2026-12-26 14:14:55	CALL -s FAKE123 shell getprop ro.build.version.release
+2026-12-26 14:14:55	OUT getprop ro.build.version.release :: 16
+2026-12-26 14:14:55	CALL -s FAKE123 shell getprop ro.build.version.sdk
+2026-12-26 14:14:55	OUT getprop ro.build.version.sdk :: 36
+2026-12-26 14:14:55	CALL -s FAKE123 shell getprop ro.miui.ui.version.name
+2026-12-26 14:14:55	OUT getprop ro.miui.ui.version.name :: V816
+2026-12-26 14:14:55	CALL -s FAKE123 shell pm list packages --user 0
+2026-12-26 14:14:55	OUT pm list packages --user 0 :: package:com.mfashiongallery.emag\npackage:com.miui.analytics\npackage:com.miui.powerkeeper\npackage:com.miui.systemAdSolution\npackage:com.mobiletools.systemhelper\npackage:com.oppo.ctautoregist\npackage:com.tencent.mm\npackage:com.xiaomi.registration
+2026-12-26 14:14:55	CALL -s FAKE123 shell pm list packages -u --user 0
+2026-12-26 14:14:55	OUT pm list packages -u --user 0 :: package:com.mfashiongallery.emag\npackage:com.miui.analytics\npackage:com.miui.newhome\npackage:com.miui.powerkeeper\npackage:com.miui.systemAdSolution\npackage:com.mobiletools.systemhelper\npackage:com.oppo.ctautoregist\npackage:com.tencent.mm\npackage:com.xiaomi.registration
+2026-12-26 14:14:55	CALL -s FAKE123 shell pm list packages -d --user 0
+2026-12-26 14:14:55	OUT pm list packages -d --user 0 :: 
+2026-12-26 14:14:55	CALL -s FAKE123 shell settings get secure upload_log_pref
+2026-12-26 14:14:55	OUT settings get secure upload_log_pref :: 1
+2026-12-26 14:14:56	CALL -s FAKE123 shell settings get global send_action_app_error
+2026-12-26 14:14:56	OUT settings get global send_action_app_error :: 1
+2026-12-26 14:14:56	CALL -s FAKE123 shell settings get global window_animation_scale
+2026-12-26 14:14:56	OUT settings get global window_animation_scale :: 1.0
+2026-12-26 14:14:56	CALL -s FAKE123 shell settings get global transition_animation_scale
+2026-12-26 14:14:56	OUT settings get global transition_animation_scale :: 1.0
+2026-12-26 14:14:56	CALL -s FAKE123 shell settings get global animator_duration_scale
+2026-12-26 14:14:56	OUT settings get global animator_duration_scale :: 1.0
+2026-12-26 14:14:56	CALL -s FAKE123 shell settings get global wifi_scan_always_enabled
+2026-12-26 14:14:56	OUT settings get global wifi_scan_always_enabled :: 1
+2026-12-26 14:14:56	CALL -s FAKE123 shell pm uninstall --user 0 com.mobiletools.systemhelper
+2026-12-26 14:14:56	OUT pm uninstall --user 0 com.mobiletools.systemhelper :: Success
+2026-12-26 14:14:56	CALL -s FAKE123 shell pm uninstall --user 0 com.xiaomi.registration
+2026-12-26 14:14:56	OUT pm uninstall --user 0 com.xiaomi.registration :: Success
+2026-12-26 14:14:56	CALL -s FAKE123 shell pm uninstall --user 0 com.miui.analytics
+2026-12-26 14:14:56	OUT pm uninstall --user 0 com.miui.analytics :: Success
+2026-12-26 14:14:56	CALL -s FAKE123 shell pm uninstall --user 0 com.miui.systemAdSolution
+2026-12-26 14:14:56	OUT pm uninstall --user 0 com.miui.systemAdSolution :: Success
+2026-12-26 14:14:56	CALL -s FAKE123 shell pm uninstall --user 0 com.mfashiongallery.emag
+2026-12-26 14:14:56	OUT pm uninstall --user 0 com.mfashiongallery.emag :: Failure [DELETE_FAILED_INTERNAL_ERROR]
+2026-12-26 14:14:56	CALL -s FAKE123 shell pm disable-user --user 0 com.mfashiongallery.emag
+2026-12-26 14:14:56	OUT pm disable-user --user 0 com.mfashiongallery.emag :: Package com.mfashiongallery.emag new state: disabled-user
+2026-12-26 14:14:56	CALL -s FAKE123 shell pm list packages --user 0
+2026-12-26 14:14:56	OUT pm list packages --user 0 :: package:com.mfashiongallery.emag\npackage:com.miui.powerkeeper\npackage:com.oppo.ctautoregist\npackage:com.tencent.mm
+2026-12-26 14:14:56	CALL -s FAKE123 shell pm list packages -u --user 0
+2026-12-26 14:14:56	OUT pm list packages -u --user 0 :: package:com.mfashiongallery.emag\npackage:com.miui.analytics\npackage:com.miui.newhome\npackage:com.miui.powerkeeper\npackage:com.miui.systemAdSolution\npackage:com.mobiletools.systemhelper\npackage:com.oppo.ctautoregist\npackage:com.tencent.mm\npackage:com.xiaomi.registration
+2026-12-26 14:14:56	CALL -s FAKE123 shell pm list packages -d --user 0
+2026-12-26 14:14:57	OUT pm list packages -d --user 0 :: package:com.mfashiongallery.emag
+2026-12-26 14:14:57	CALL -s FAKE123 shell settings put secure upload_log_pref 0
+2026-12-26 14:14:57	OUT settings put secure upload_log_pref 0 :: 
+2026-12-26 14:14:57	CALL -s FAKE123 shell settings get secure upload_log_pref
+2026-12-26 14:14:57	OUT settings get secure upload_log_pref :: 0
+2026-12-26 14:14:57	CALL -s FAKE123 shell settings put global send_action_app_error 0
+2026-12-26 14:14:57	OUT settings put global send_action_app_error 0 :: 
+2026-12-26 14:14:57	CALL -s FAKE123 shell settings get global send_action_app_error
+2026-12-26 14:14:57	OUT settings get global send_action_app_error :: 0
+2026-12-26 14:14:57	CALL -s FAKE123 shell settings put global window_animation_scale 0.5
+2026-12-26 14:14:57	OUT settings put global window_animation_scale 0.5 :: 
+2026-12-26 14:14:57	CALL -s FAKE123 shell settings get global window_animation_scale
+2026-12-26 14:14:57	OUT settings get global window_animation_scale :: 0.5
+2026-12-26 14:14:57	CALL -s FAKE123 shell settings put global transition_animation_scale 0.5
+2026-12-26 14:14:57	OUT settings put global transition_animation_scale 0.5 :: 
+2026-12-26 14:14:57	CALL -s FAKE123 shell settings get global transition_animation_scale
+2026-12-26 14:14:57	OUT settings get global transition_animation_scale :: 0.5
+2026-12-26 14:14:57	CALL -s FAKE123 shell settings put global animator_duration_scale 0.5
+2026-12-26 14:14:57	OUT settings put global animator_duration_scale 0.5 :: 
+2026-12-26 14:14:57	CALL -s FAKE123 shell settings get global animator_duration_scale
+2026-12-26 14:14:57	OUT settings get global animator_duration_scale :: 0.5
+2026-12-26 14:14:57	CALL -s FAKE123 shell settings put global wifi_scan_always_enabled 0
+2026-12-26 14:14:57	OUT settings put global wifi_scan_always_enabled 0 :: 
+2026-12-26 14:14:57	CALL -s FAKE123 shell settings get global wifi_scan_always_enabled
+2026-12-26 14:14:57	OUT settings get global wifi_scan_always_enabled :: 0
+2026-12-26 14:14:57	CALL -s FAKE123 shell df -k /data
+2026-12-26 14:14:57	OUT df -k /data :: Filesystem 1K-blocks Used Available Use% Mounted on\n/dev/block/dm-57 234881024 190840832 44040192 77% /data
+2026-12-26 14:14:58	CALL -s FAKE123 shell cmd package trim-caches 999999999999
+2026-12-26 14:14:58	OUT cmd package trim-caches 999999999999 :: 
+2026-12-26 14:14:58	CALL -s FAKE123 shell df -k /data
+2026-12-26 14:14:58	OUT df -k /data :: Filesystem 1K-blocks Used Available Use% Mounted on\n/dev/block/dm-57 234881024 180355072 54525952 77% /data
+2026-12-26 14:14:58	CALL -s FAKE123 shell cmd package bg-dexopt-job
+2026-12-26 14:15:00	OUT cmd package bg-dexopt-job :: Job running...  To cancel it, run 'pm bg-dexopt-job --cancel'. in a separate shell.\nJob finished. See logs for details
+2026-12-26 14:15:03	CALL -s FAKE123 shell pm list packages --user 0
+2026-12-26 14:15:03	OUT pm list packages --user 0 :: package:com.mfashiongallery.emag\npackage:com.miui.powerkeeper\npackage:com.oppo.ctautoregist\npackage:com.tencent.mm
+2026-12-26 14:15:03	CALL -s FAKE123 shell pm list packages -u --user 0
+2026-12-26 14:15:03	OUT pm list packages -u --user 0 :: package:com.mfashiongallery.emag\npackage:com.miui.analytics\npackage:com.miui.newhome\npackage:com.miui.powerkeeper\npackage:com.miui.systemAdSolution\npackage:com.mobiletools.systemhelper\npackage:com.oppo.ctautoregist\npackage:com.tencent.mm\npackage:com.xiaomi.registration
+2026-12-26 14:15:03	CALL -s FAKE123 shell pm list packages -d --user 0
+2026-12-26 14:15:03	OUT pm list packages -d --user 0 :: package:com.mfashiongallery.emag
+2026-12-26 14:15:03	CALL -s FAKE123 shell cmd package install-existing --user 0 com.mobiletools.systemhelper
+2026-12-26 14:15:03	OUT cmd package install-existing --user 0 com.mobiletools.systemhelper :: Package com.mobiletools.systemhelper installed for user: 0
+2026-12-26 14:15:03	CALL -s FAKE123 shell cmd package install-existing --user 0 com.xiaomi.registration
+2026-12-26 14:15:03	OUT cmd package install-existing --user 0 com.xiaomi.registration :: Package com.xiaomi.registration installed for user: 0
+2026-12-26 14:15:03	CALL -s FAKE123 shell cmd package install-existing --user 0 com.miui.analytics
+2026-12-26 14:15:03	OUT cmd package install-existing --user 0 com.miui.analytics :: Package com.miui.analytics installed for user: 0
+2026-12-26 14:15:03	CALL -s FAKE123 shell cmd package install-existing --user 0 com.miui.systemAdSolution
+2026-12-26 14:15:03	OUT cmd package install-existing --user 0 com.miui.systemAdSolution :: Package com.miui.systemAdSolution installed for user: 0
+2026-12-26 14:15:03	CALL -s FAKE123 shell pm enable --user 0 com.mfashiongallery.emag
+2026-12-26 14:15:03	OUT pm enable --user 0 com.mfashiongallery.emag :: Package com.mfashiongallery.emag new state: enabled
+2026-12-26 14:15:03	CALL -s FAKE123 shell pm list packages --user 0
+2026-12-26 14:15:04	OUT pm list packages --user 0 :: package:com.mfashiongallery.emag\npackage:com.miui.analytics\npackage:com.miui.powerkeeper\npackage:com.miui.systemAdSolution\npackage:com.mobiletools.systemhelper\npackage:com.oppo.ctautoregist\npackage:com.tencent.mm\npackage:com.xiaomi.registration
+2026-12-26 14:15:04	CALL -s FAKE123 shell pm list packages -u --user 0
+2026-12-26 14:15:04	OUT pm list packages -u --user 0 :: package:com.mfashiongallery.emag\npackage:com.miui.analytics\npackage:com.miui.newhome\npackage:com.miui.powerkeeper\npackage:com.miui.systemAdSolution\npackage:com.mobiletools.systemhelper\npackage:com.oppo.ctautoregist\npackage:com.tencent.mm\npackage:com.xiaomi.registration
+2026-12-26 14:15:04	CALL -s FAKE123 shell pm list packages -d --user 0
+2026-12-26 14:15:04	OUT pm list packages -d --user 0 :: 
+2026-12-26 14:15:04	CALL -s FAKE123 shell settings put secure upload_log_pref 1
+2026-12-26 14:15:04	OUT settings put secure upload_log_pref 1 :: 
+2026-12-26 14:15:04	CALL -s FAKE123 shell settings get secure upload_log_pref
+2026-12-26 14:15:04	OUT settings get secure upload_log_pref :: 1
+2026-12-26 14:15:04	CALL -s FAKE123 shell settings put global send_action_app_error 1
+2026-12-26 14:15:04	OUT settings put global send_action_app_error 1 :: 
+2026-12-26 14:15:04	CALL -s FAKE123 shell settings get global send_action_app_error
+2026-12-26 14:15:04	OUT settings get global send_action_app_error :: 1
+2026-12-26 14:15:04	CALL -s FAKE123 shell settings put global window_animation_scale 1.0
+2026-12-26 14:15:04	OUT settings put global window_animation_scale 1.0 :: 
+2026-12-26 14:15:04	CALL -s FAKE123 shell settings get global window_animation_scale
+2026-12-26 14:15:04	OUT settings get global window_animation_scale :: 1.0
+2026-12-26 14:15:04	CALL -s FAKE123 shell settings put global transition_animation_scale 1.0
+2026-12-26 14:15:04	OUT settings put global transition_animation_scale 1.0 :: 
+2026-12-26 14:15:04	CALL -s FAKE123 shell settings get global transition_animation_scale
+2026-12-26 14:15:04	OUT settings get global transition_animation_scale :: 1.0
+2026-12-26 14:15:04	CALL -s FAKE123 shell settings put global animator_duration_scale 1.0
+2026-12-26 14:15:04	OUT settings put global animator_duration_scale 1.0 :: 
+2026-12-26 14:15:04	CALL -s FAKE123 shell settings get global animator_duration_scale
+2026-12-26 14:15:04	OUT settings get global animator_duration_scale :: 1.0
+2026-12-26 14:15:04	CALL -s FAKE123 shell settings put global wifi_scan_always_enabled 1
+2026-12-26 14:15:05	OUT settings put global wifi_scan_always_enabled 1 :: 
+2026-12-26 14:15:05	CALL -s FAKE123 shell settings get global wifi_scan_always_enabled
+2026-12-26 14:15:05	OUT settings get global wifi_scan_always_enabled :: 1

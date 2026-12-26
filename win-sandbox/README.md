@@ -36,3 +36,12 @@ Windows 首次自动安装完成后会在登录时执行 `C:\OEM\install.bat`，
 
 > 注：本机实测从 Microsoft 下载 Windows 10 中文版链接被拦截、英文版 ISO 带宽约 0.4 MB/s/连接，
 > 因此默认验证以 GitHub Actions 的 Windows runner 为准；本机 KVM 方式作为备用。
+
+## 最近一次验证结果
+
+GitHub Actions `verify-windows-gui`（windows-latest，Windows Server 2025 桌面会话）：
+
+- `RESULT: PASS`，`FAILURES: 0`
+- 覆盖：窗口启动、设备检测、清单预览、一键优化确认、卸载/停用降级、设置核验、缓存/ART、一键还原、
+  保护包与用户 App 不被修改
+- 截图与日志归档在仓库 `docs/verification/` 目录

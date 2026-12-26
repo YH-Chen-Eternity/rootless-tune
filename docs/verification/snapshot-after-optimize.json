@@ -1,0 +1,134 @@
+{
+  "id": "20261226-141455",
+  "version": 1,
+  "createdAt": "2026-12-26T14:14:55Z",
+  "device": {
+    "serial": "FAKE123",
+    "brand": "Redmi",
+    "manufacturer": "Xiaomi",
+    "model": "22127RK46C",
+    "codename": "socrates",
+    "release": "16",
+    "sdk": "36",
+    "romName": "V816"
+  },
+  "packages": [
+    {
+      "package": "com.mobiletools.systemhelper",
+      "name": "联通 SystemHelper",
+      "entryId": "unicom-systemhelper",
+      "category": "telemetry",
+      "requires": "adb",
+      "verified": true,
+      "prevState": "installed",
+      "actionTaken": "uninstalled",
+      "resultState": "uninstalled-retained"
+    },
+    {
+      "package": "com.xiaomi.registration",
+      "name": "小米 电信自注册",
+      "entryId": "xiaomi-registration",
+      "category": "telemetry",
+      "requires": "adb",
+      "verified": true,
+      "prevState": "installed",
+      "actionTaken": "uninstalled",
+      "resultState": "uninstalled-retained"
+    },
+    {
+      "package": "com.miui.analytics",
+      "name": "统计分析",
+      "entryId": "xiaomi-analytics",
+      "category": "telemetry",
+      "requires": "adb",
+      "verified": true,
+      "prevState": "installed",
+      "actionTaken": "uninstalled",
+      "resultState": "uninstalled-retained"
+    },
+    {
+      "package": "com.miui.systemAdSolution",
+      "name": "MSA 系统广告",
+      "entryId": "xiaomi-ad-solution",
+      "category": "ads",
+      "requires": "adb",
+      "verified": true,
+      "prevState": "installed",
+      "actionTaken": "uninstalled",
+      "resultState": "uninstalled-retained"
+    },
+    {
+      "package": "com.mfashiongallery.emag",
+      "name": "小米画报",
+      "entryId": "xiaomi-fashiongallery",
+      "category": "ads",
+      "requires": "adb",
+      "verified": true,
+      "prevState": "installed",
+      "actionTaken": "disabled",
+      "resultState": "disabled",
+      "message": "卸载未成功，已改为停用"
+    }
+  ],
+  "settings": [
+    {
+      "namespace": "secure",
+      "key": "upload_log_pref",
+      "label": "关闭系统日志上传开关",
+      "value": "0",
+      "prev": "1",
+      "existed": true,
+      "result": "ok"
+    },
+    {
+      "namespace": "global",
+      "key": "send_action_app_error",
+      "label": "关闭应用错误上报",
+      "value": "0",
+      "prev": "1",
+      "existed": true,
+      "result": "ok"
+    },
+    {
+      "namespace": "global",
+      "key": "window_animation_scale",
+      "label": "窗口动画缩放",
+      "value": "0.5",
+      "prev": "1.0",
+      "existed": true,
+      "result": "ok"
+    },
+    {
+      "namespace": "global",
+      "key": "transition_animation_scale",
+      "label": "过渡动画缩放",
+      "value": "0.5",
+      "prev": "1.0",
+      "existed": true,
+      "result": "ok"
+    },
+    {
+      "namespace": "global",
+      "key": "animator_duration_scale",
+      "label": "动画程序时长缩放",
+      "value": "0.5",
+      "prev": "1.0",
+      "existed": true,
+      "result": "ok"
+    },
+    {
+      "namespace": "global",
+      "key": "wifi_scan_always_enabled",
+      "label": "关闭后台 Wi-Fi 扫描",
+      "value": "0",
+      "prev": "1",
+      "existed": true,
+      "result": "ok"
+    }
+  ],
+  "cacheFreedKB": 10485760,
+  "cacheNote": "已清理应用缓存",
+  "dexoptRan": true,
+  "dexoptMessage": "Job finished. See logs for details",
+  "completed": true
+}
