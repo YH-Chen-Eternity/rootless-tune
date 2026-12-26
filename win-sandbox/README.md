@@ -45,3 +45,15 @@ GitHub Actions `verify-windows-gui`（windows-latest，Windows Server 2025 桌�
 - 覆盖：窗口启动、设备检测、清单预览、一键优化确认、卸载/停用降级、设置核验、缓存/ART（ART 默认不勾选，勾选后可执行）、一键还原、
   保护包与用户 App 不被修改
 - 截图与日志归档在仓库 `docs/verification/` 目录
+
+## adb 自动下载验证
+
+`verify-adb-download.ps1` 会在一台没有 adb 的 Windows 环境中启动程序（清空 PATH 与缓存目录）：
+
+1. 断言弹出「需要 ADB」对话框
+2. 自动点击 Yes，从 Google 官方下载 platform-tools 到 `%LOCALAPPDATA%\RootlessTune\platform-tools`
+3. 断言 `adb.exe`、`AdbWinApi.dll`、`AdbWinUsbApi.dll` 已解压，且 `adb.exe version` 可运行
+4. 断言主界面显示「adb 已就绪」后进入设备检测（无手机时提示未检测到设备）
+
+最近一次结果：`RESULT: PASS / FAILURES: 0`，日志见 `docs/verification/verify-adb.log`，
+截图见 `08_adb_prompt.png`、`09_adb_downloaded.png`。

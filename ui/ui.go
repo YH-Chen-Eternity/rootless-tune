@@ -324,6 +324,8 @@ func (a *App) startDownloadADB() {
 
 func (a *App) startRefresh() {
 	a.setBusy(true, "正在检测设备...")
+	_ = a.progress.SetMarqueeMode(false)
+	a.progress.SetValue(0)
 	adbPath := a.adbPath
 	a.setDeviceText("正在检测设备...")
 	go func() {
