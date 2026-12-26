@@ -42,6 +42,6 @@ Windows 首次自动安装完成后会在登录时执行 `C:\OEM\install.bat`，
 GitHub Actions `verify-windows-gui`（windows-latest，Windows Server 2025 桌面会话）：
 
 - `RESULT: PASS`，`FAILURES: 0`
-- 覆盖：窗口启动、设备检测、清单预览、一键优化确认、卸载/停用降级、设置核验、缓存/ART、一键还原、
+- 覆盖：窗口启动、设备检测、清单预览、一键优化确认、卸载/停用降级、设置核验、缓存/ART（ART 默认不勾选，勾选后可执行）、一键还原、
   保护包与用户 App 不被修改
 - 截图与日志归档在仓库 `docs/verification/` 目录

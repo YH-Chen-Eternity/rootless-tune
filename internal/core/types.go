@@ -57,6 +57,9 @@ type Options struct {
 	Telemetry   bool
 	Ads         bool
 	Performance bool
+	// Dexopt runs ART compilation (cmd package bg-dexopt-job). It is an
+	// independent, opt-in option because it can take several minutes.
+	Dexopt bool
 }
 
 type PackageChange struct {

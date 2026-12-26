@@ -31,6 +31,7 @@ public static class Win32 {
   [DllImport("user32.dll", CharSet = CharSet.Unicode)] static extern int GetWindowTextLength(IntPtr hWnd);
   [DllImport("user32.dll", CharSet = CharSet.Unicode)] static extern int GetClassName(IntPtr hWnd, StringBuilder lpClassName, int nMaxCount);
   [DllImport("user32.dll", CharSet = CharSet.Unicode)] static extern IntPtr SendMessage(IntPtr hWnd, uint Msg, IntPtr wParam, StringBuilder lParam);
+  [DllImport("user32.dll", EntryPoint = "SendMessageW")] static extern IntPtr SendMessageInt(IntPtr hWnd, uint Msg, IntPtr wParam, IntPtr lParam);
   [DllImport("user32.dll")] static extern bool EnumChildWindows(IntPtr hWndParent, EnumWindowsProc lpEnumFunc, IntPtr lParam);
   [DllImport("user32.dll")] static extern bool EnumWindows(EnumWindowsProc lpEnumFunc, IntPtr lParam);
 
@@ -104,6 +105,9 @@ public static class Win32 {
   }
   public static void Click(IntPtr hWnd) {
     PostMessage(hWnd, 0x00F5, IntPtr.Zero, IntPtr.Zero);
+  }
+  public static int GetCheck(IntPtr hWnd) {
+    return (int)SendMessageInt(hWnd, 0x00F0, IntPtr.Zero, IntPtr.Zero);
   }
 }
 "@
@@ -233,6 +237,11 @@ try {
   Check 'optimize button enabled (device detected)' ($null -ne $optBtn)
   if ($null -eq $optBtn) { throw 'optimize button not enabled' }
   Start-Sleep -Seconds 1
+  $artCb = [Win32]::FindChildButton($mainHwnd, 'ART')
+  Check 'ART checkbox exists' ($artCb -ne [IntPtr]::Zero)
+  if ($artCb -ne [IntPtr]::Zero) {
+    Check 'ART checkbox default unchecked' ([Win32]::GetCheck($artCb) -eq 0)
+  }
   Screenshot '01_preview.png'
   $edits = ([Win32]::EditTexts($mainHwnd)) -join "`n"
   Log ("PREVIEW EDITS:`n" + $edits)
@@ -240,8 +249,14 @@ try {
   Check 'preview lists com.mobiletools.systemhelper' ($edits -like '*com.mobiletools.systemhelper*')
   Check 'preview lists com.miui.systemAdSolution' ($edits -like '*com.miui.systemAdSolution*')
   Check 'preview shows multiline device info' ($edits -match '机型：[\s\S]*?\r?\n系统：')
+  Check 'preview says ART is opt-in' ($edits -like '*ART 编译优化*默认不执行*')
   Start-Sleep -Milliseconds 500
   Copy-Artifact (Join-Path $VerifyDir 'state.json') 'state-before.json'
+  if ($artCb -ne [IntPtr]::Zero) {
+    [Win32]::Click($artCb)
+    Start-Sleep -Milliseconds 400
+    Check 'ART checkbox can be enabled' ([Win32]::GetCheck($artCb) -eq 1)
+  }
 
   Click-Element $optBtn
   $confirmHwnd = Wait-Dialog '确认优化' 20
@@ -261,6 +276,7 @@ try {
   Check 'result log shows 已卸载' ($editsAfter -like '*已卸载*')
   Check 'result log shows 已停用' ($editsAfter -like '*已停用*')
   Check 'result log shows 释放' ($editsAfter -like '*释放*')
+  Check 'result log shows ART completed' ($editsAfter -like '*ART 编译优化：已完成*')
 
   $restoreBtn = Find-Button $main '*还原上次优化*' 20 $true
   Check 'restore button enabled after optimize' ($null -ne $restoreBtn)

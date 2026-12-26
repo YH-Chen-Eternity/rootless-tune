@@ -192,7 +192,7 @@ func TestOptimizeAndRestore(t *testing.T) {
 	var lastPct int
 	var progressCalls int
 	snap, err := Optimize(context.Background(), f, "SERIAL", tele, ads,
-		Options{Telemetry: true, Ads: true, Performance: true}, store,
+		Options{Telemetry: true, Ads: true, Performance: true, Dexopt: true}, store,
 		func(pct int, msg string) {
 			lastPct = pct
 			progressCalls++
@@ -341,6 +341,64 @@ func TestOptimizeProtectedAndUnsupported(t *testing.T) {
 	}
 	if !f.installed["com.miui.powerkeeper"] {
 		t.Fatal("protected package was modified")
+	}
+}
+
+func TestDexoptIsOptional(t *testing.T) {
+	// Performance optimization alone must not run ART compilation.
+	f := newFakeXiaomi()
+	snap, err := Optimize(context.Background(), f, "SERIAL",
+		catalog.Catalog{Schema: 1}, catalog.Catalog{Schema: 1},
+		Options{Performance: true}, t.TempDir(), nil)
+	if err != nil {
+		t.Fatalf("Optimize error: %v", err)
+	}
+	if snap.DexoptRan {
+		t.Fatal("DexoptRan should be false when Dexopt option is not selected")
+	}
+	if snap.DexoptMessage != "" {
+		t.Fatalf("DexoptMessage = %q, want empty", snap.DexoptMessage)
+	}
+	for _, cmd := range f.commands {
+		if strings.Contains(cmd, "bg-dexopt-job") {
+			t.Fatalf("bg-dexopt-job must not run without the Dexopt option: %q", cmd)
+		}
+	}
+	if len(snap.Settings) != 4 {
+		t.Fatalf("perf settings = %d, want 4", len(snap.Settings))
+	}
+	if snap.CacheFreedKB != 10*1024*1024 {
+		t.Fatalf("CacheFreedKB = %d, want 10GB", snap.CacheFreedKB)
+	}
+
+	// Selecting only ART compilation runs dexopt without touching perf settings or cache.
+	f2 := newFakeXiaomi()
+	snap2, err := Optimize(context.Background(), f2, "SERIAL",
+		catalog.Catalog{Schema: 1}, catalog.Catalog{Schema: 1},
+		Options{Dexopt: true}, t.TempDir(), nil)
+	if err != nil {
+		t.Fatalf("Optimize (dexopt only) error: %v", err)
+	}
+	if !snap2.DexoptRan {
+		t.Fatal("DexoptRan should be true when Dexopt option is selected")
+	}
+	if len(snap2.Settings) != 0 || snap2.CacheFreedKB != 0 {
+		t.Fatalf("dexopt-only should not change settings/cache: settings=%d freed=%d", len(snap2.Settings), snap2.CacheFreedKB)
+	}
+	if got := f2.settings["global/window_animation_scale"]; got != "1.0" {
+		t.Fatalf("window_animation_scale = %q, want untouched 1.0", got)
+	}
+	sawDex, sawTrim := false, false
+	for _, cmd := range f2.commands {
+		if strings.Contains(cmd, "bg-dexopt-job") {
+			sawDex = true
+		}
+		if strings.Contains(cmd, "trim-caches") {
+			sawTrim = true
+		}
+	}
+	if !sawDex || sawTrim {
+		t.Fatalf("dexopt-only commands: dex=%v trim=%v", sawDex, sawTrim)
 	}
 }
 

@@ -45,7 +45,7 @@ func Optimize(
 	storeDir string,
 	progress ProgressFunc,
 ) (*Snapshot, error) {
-	if !opts.Telemetry && !opts.Ads && !opts.Performance {
+	if !opts.Telemetry && !opts.Ads && !opts.Performance && !opts.Dexopt {
 		return nil, fmt.Errorf("请至少选择一项优化")
 	}
 	report := func(pct int, msg string) {
@@ -133,7 +133,10 @@ func Optimize(
 
 	total := len(snap.Packages) + len(snap.Settings)
 	if opts.Performance {
-		total += 2
+		total++ // cache trim
+	}
+	if opts.Dexopt {
+		total++ // ART compilation
 	}
 	tracker := newProgressTracker(progress, total)
 
@@ -241,6 +244,10 @@ func Optimize(
 			snap.CacheNote = "已清理应用缓存"
 		}
 
+	}
+
+	// 4. Optional ART compilation (off by default in the UI).
+	if opts.Dexopt {
 		if ctx.Err() != nil {
 			return snap, ctx.Err()
 		}

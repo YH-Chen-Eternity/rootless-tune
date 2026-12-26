@@ -28,6 +28,7 @@ type App struct {
 	cbTelemetry *walk.CheckBox
 	cbAds       *walk.CheckBox
 	cbPerf      *walk.CheckBox
+	cbArt       *walk.CheckBox
 	btnRefresh  *walk.PushButton
 	btnOptimize *walk.PushButton
 	btnRestore  *walk.PushButton
@@ -122,8 +123,14 @@ func (a *App) buildWindow() error {
 					},
 					CheckBox{
 						AssignTo: &a.cbPerf,
-						Text:     "优化性能配置：动画 0.5、关闭后台 Wi-Fi 扫描、清理缓存、ART 编译优化",
+						Text:     "优化性能配置：动画 0.5、关闭后台 Wi-Fi 扫描、清理缓存",
 						Checked:  true,
+						Font:     uiFont,
+					},
+					CheckBox{
+						AssignTo: &a.cbArt,
+						Text:     "运行 ART 编译优化（耗时约数分钟，期间手机微热；默认不选）",
+						Checked:  false,
 						Font:     uiFont,
 					},
 					Composite{
@@ -153,7 +160,7 @@ func (a *App) buildWindow() error {
 						},
 					},
 					TextLabel{
-						Text: "说明：ART 编译优化可能需要几分钟，期间请保持手机连接；如中断可重新运行。",
+						Text: "说明：ART 编译优化需要手动勾选，可能耗时数分钟，期间请保持手机连接。",
 						Font: uiFont,
 					},
 				},
@@ -200,7 +207,7 @@ func (a *App) setBusy(busy bool, status string) {
 	if a.btnRestore != nil {
 		a.btnRestore.SetEnabled(!busy && core.HasLastSnapshot(a.storeDir))
 	}
-	for _, cb := range []*walk.CheckBox{a.cbTelemetry, a.cbAds, a.cbPerf} {
+	for _, cb := range []*walk.CheckBox{a.cbTelemetry, a.cbAds, a.cbPerf, a.cbArt} {
 		if cb != nil {
 			cb.SetEnabled(!busy)
 		}
@@ -371,8 +378,9 @@ func (a *App) onOptimizeClicked() {
 		Telemetry:   a.cbTelemetry.Checked(),
 		Ads:         a.cbAds.Checked(),
 		Performance: a.cbPerf.Checked(),
+		Dexopt:      a.cbArt.Checked(),
 	}
-	if !opts.Telemetry && !opts.Ads && !opts.Performance {
+	if !opts.Telemetry && !opts.Ads && !opts.Performance && !opts.Dexopt {
 		walk.MsgBox(a.mw, "提示", "请至少勾选一项优化。", walk.MsgBoxIconInformation|walk.MsgBoxOK)
 		return
 	}
@@ -385,7 +393,10 @@ func (a *App) onOptimizeClicked() {
 		summary.WriteString(fmt.Sprintf("· 去除广告：%d 个组件\n", countNeeded(a.plan.Ads)))
 	}
 	if opts.Performance {
-		summary.WriteString("· 优化性能配置：动画 0.5、关闭 Wi-Fi 后台扫描、清理缓存、ART 编译优化\n")
+		summary.WriteString("· 优化性能配置：动画 0.5、关闭 Wi-Fi 后台扫描、清理缓存\n")
+	}
+	if opts.Dexopt {
+		summary.WriteString("· ART 编译优化：耗时约数分钟，期间请保持手机连接\n")
 	}
 	summary.WriteString("\n操作前会自动备份，可随时点击「还原上次优化」。\n卸载系统组件会清除该组件在主用户空间中的数据（不影响你的个人 App 数据）。\n\n继续吗？")
 	res := walk.MsgBox(a.mw, "确认优化", summary.String(), walk.MsgBoxIconQuestion|walk.MsgBoxYesNo)
@@ -538,7 +549,8 @@ func formatPreview(plan *core.Plan) string {
 	}
 	writeTasks("去除遥测", plan.Telemetry)
 	writeTasks("去除广告", plan.Ads)
-	b.WriteString("【优化性能配置】动画缩放 0.5 · 关闭后台 Wi-Fi 扫描 · 清理应用缓存 · ART 编译优化\n")
+	b.WriteString("【优化性能配置】动画缩放 0.5 · 关闭后台 Wi-Fi 扫描 · 清理应用缓存\n")
+	b.WriteString("【ART 编译优化】默认不执行（需要时请勾选，可能耗时数分钟）\n")
 	return b.String()
 }
 
