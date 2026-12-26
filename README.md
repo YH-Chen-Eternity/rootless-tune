@@ -35,8 +35,6 @@
 
 > 本工具**只处理内置清单中的系统组件和少量系统设置**，不提供按 App 优化、应用管理、ADB 控制台等功能，也不解锁 BL、不 Root、不刷机、不提供漏洞提权。
 
-![icon](assets/app.png)
-
 ## 下载
 
 - 直接下载 Windows 64 位 exe：[RootlessTune-Windows-x64.exe](https://github.com/YH-Chen-Eternity/rootless-tune/releases/download/v0.1.0/RootlessTune-Windows-x64.exe)

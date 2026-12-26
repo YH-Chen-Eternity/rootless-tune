@@ -30,5 +30,4 @@ for p in [(150, 270), (228, 348), (372, 176)]:
 
 sizes = [16, 24, 32, 48, 64, 128, 256]
 img.save("assets/app.ico", format="ICO", sizes=[(s, s) for s in sizes])
-img.resize((256, 256), Image.LANCZOS).save("assets/app.png")
-print("wrote assets/app.ico and assets/app.png")
+print("wrote assets/app.ico")
