@@ -55,7 +55,7 @@ public static class Win32 {
     return sb.ToString();
   }
   public static string EditText(IntPtr hWnd) {
-    int len = GetWindowTextLength(hWnd);
+    int len = (int)SendMessage(hWnd, 0x000E, IntPtr.Zero, null);
     var sb = new StringBuilder(len + 2);
     SendMessage(hWnd, 0x000D, (IntPtr)sb.Capacity, sb);
     return sb.ToString();
@@ -239,7 +239,7 @@ try {
   Check 'preview lists com.miui.analytics' ($edits -like '*com.miui.analytics*')
   Check 'preview lists com.mobiletools.systemhelper' ($edits -like '*com.mobiletools.systemhelper*')
   Check 'preview lists com.miui.systemAdSolution' ($edits -like '*com.miui.systemAdSolution*')
-  Check 'preview shows multiline device info' ($edits -like '*机型：*`r`n系统：*')
+  Check 'preview shows multiline device info' ($edits -match '机型：[\s\S]*?\r?\n系统：')
   Start-Sleep -Milliseconds 500
   Copy-Artifact (Join-Path $VerifyDir 'state.json') 'state-before.json'
 
@@ -247,13 +247,13 @@ try {
   $confirmHwnd = Wait-Dialog '确认优化' 20
   Check 'confirm optimize dialog appears' ($confirmHwnd -ne [IntPtr]::Zero)
   Screenshot '02_confirm.png'
-  Click-DialogButton $confirmHwnd '^(是|Yes)'
+  Click-DialogButton $confirmHwnd '^&?(是|Yes)'
   $doneHwnd = Wait-Dialog '优化完成' 120
   Check 'optimize completion dialog appears' ($doneHwnd -ne [IntPtr]::Zero)
   Screenshot '03_optimized_dialog.png'
   Copy-Artifact (Join-Path $VerifyDir 'state.json') 'state-after-optimize.json'
   Copy-Artifact (Join-Path $appData 'last-snapshot.json') 'snapshot-after-optimize.json'
-  Click-DialogButton $doneHwnd '^(确定|OK)'
+  Click-DialogButton $doneHwnd '^&?(确定|OK)'
   Start-Sleep -Seconds 1
   Screenshot '04_optimized_result.png'
   $editsAfter = ([Win32]::EditTexts($mainHwnd)) -join "`n"
@@ -269,12 +269,12 @@ try {
   $confirm2Hwnd = Wait-Dialog '还原上次优化' 20
   Check 'restore confirm dialog appears' ($confirm2Hwnd -ne [IntPtr]::Zero)
   Screenshot '05_restore_confirm.png'
-  Click-DialogButton $confirm2Hwnd '^(是|Yes)'
+  Click-DialogButton $confirm2Hwnd '^&?(是|Yes)'
   $restoredHwnd = Wait-Dialog '还原完成' 120
   Check 'restore completion dialog appears' ($restoredHwnd -ne [IntPtr]::Zero)
   Screenshot '06_restore_dialog.png'
   Copy-Artifact (Join-Path $VerifyDir 'state.json') 'state-after-restore.json'
-  Click-DialogButton $restoredHwnd '^(确定|OK)'
+  Click-DialogButton $restoredHwnd '^&?(确定|OK)'
   Start-Sleep -Seconds 1
   Screenshot '07_restored_result.png'
   $editsRestored = ([Win32]::EditTexts($mainHwnd)) -join "`n"
