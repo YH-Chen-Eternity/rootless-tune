@@ -1,0 +1,63 @@
+name: verify-windows-gui
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "ui/**"
+      - "cmd/**"
+      - "internal/**"
+      - "win-sandbox/**"
+      - ".github/workflows/verify-windows.yml"
+  pull_request:
+    paths:
+      - "ui/**"
+      - "cmd/**"
+      - "internal/**"
+      - "win-sandbox/**"
+      - ".github/workflows/verify-windows.yml"
+
+jobs:
+  verify:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "stable"
+          cache: true
+          cache-dependency-path: |
+            go.sum
+            win-sandbox/fake-adb/go.mod
+      - name: Unit tests
+        run: go test ./...
+      - name: Build app and fake adb
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path C:\OEM | Out-Null
+          $env:GOOS = "windows"
+          $env:GOARCH = "amd64"
+          $env:CGO_ENABLED = "0"
+          go build -trimpath -ldflags "-H=windowsgui -s -w" -o C:\OEM\RootlessTune.exe ./cmd/rootless-tune
+          Push-Location win-sandbox\fake-adb
+          go build -trimpath -ldflags "-s -w" -o C:\OEM\adb.exe .
+          Pop-Location
+          New-Item -ItemType Directory -Force -Path verify-output | Out-Null
+      - name: Run GUI sandbox verification
+        shell: pwsh
+        run: |
+          powershell -NoProfile -ExecutionPolicy Bypass -File win-sandbox\oem\verify.ps1 -AppDir 'C:\OEM' -ShareOut "$PWD\verify-output"
+          if (Test-Path verify-output\verify-summary.txt) {
+            Get-Content verify-output\verify-summary.txt -Raw | Write-Host
+          } else {
+            Write-Host "verify-summary.txt missing"
+          }
+          $summary = Get-Content verify-output\verify-summary.txt -Raw -ErrorAction SilentlyContinue
+          if ($summary -notmatch 'RESULT: PASS') { exit 1 }
+      - name: Upload verification artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: windows-verification
+          path: verify-output/
+          if-no-files-found: warn

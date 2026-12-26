@@ -78,8 +78,8 @@ func (a *App) buildWindow() error {
 	err := MainWindow{
 		AssignTo: &a.mw,
 		Title:    "RootlessTune · 安卓免 Root 优化助手",
-		MinSize:  Size{Width: 760, Height: 620},
-		Size:     Size{Width: 840, Height: 780},
+		MinSize:  Size{Width: 740, Height: 600},
+		Size:     Size{Width: 820, Height: 700},
 		Font:     uiFont,
 		Layout: VBox{
 			Margins: Margins{Left: 16, Top: 14, Right: 16, Bottom: 14},
